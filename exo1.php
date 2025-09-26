@@ -28,16 +28,17 @@ Class Voiture{
         $this->_modele = $modele;
     }
 
-    public function __toString():string {
+    public function __toString():string { //On définis la fonction toString pour quelle puisse renvoyer les informations/attributs demandé
         return "Le véhicule est une " . $this->_marque .  " " . $this->_modele . " ";
     }
 };
 
-Class VoitureElec extends Voiture{
+Class VoitureElec extends Voiture{ //Extends est le mot-clés permettant d'indiquer que la Class VoitureElec est l'enfant de la class Voiture
+    // et donc pourra accéder aux éléments encapsulé en public ou protected de son parent
     private $_autonomie;
 
-    public function __construct($marque, $modele, $autonomie) {
-        parent::__construct($marque, $modele);
+    public function __construct($marque, $modele, $autonomie) { //On va indiquer au constructor que l'on veux avoir les attribut marque, modele et autonomie
+        parent::__construct($marque, $modele); //Pour que le constructor puisse utiliser les attribut marque et modele, on va lui indiquer de se servir dans la class Parent
         $this->_autonomie = $autonomie;
     }
 
@@ -48,13 +49,13 @@ Class VoitureElec extends Voiture{
         $this->_autonomie = $autonomie;
     }
 
-    public function __toString():string {
-        return parent::__toString() . $this->_autonomie . ".";
+    public function __toString():string { //On définis la fonction toString
+        return parent::__toString() . $this->_autonomie . "."; //On va lui indiquer de se servir dans la class parent pour reprendre sont toString, mais en ajoutant lors de l'appel echo l'attribut autonomie
     }
 };
 
-$vehicule = new Voiture("Peugeot", "408");
-$vehiculeElec = new VoitureElec("BMV", "I3", 100);
+$vehicule = new Voiture("Peugeot", "408"); //On va créer l'instance du parent
+$vehiculeElec = new VoitureElec("BMV", "I3", 100); //On crée l'instance de l'enfant
 
 echo $vehicule;
 echo "<br>";
